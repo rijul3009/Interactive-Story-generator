@@ -1,0 +1,124 @@
+/* Smooth premium motion & entrance animations */
+@keyframes heroFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bookFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes bookFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes waveDriftSlow {
+  0%, 100% {
+    transform: translateX(0px) translateY(0px);
+  }
+  50% {
+    transform: translateX(12px) translateY(-4px);
+  }
+}
+
+@keyframes waveDriftReverse {
+  0%, 100% {
+    transform: translateX(0px) translateY(0px);
+  }
+  50% {
+    transform: translateX(-10px) translateY(4px);
+  }
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    opacity: 0.72;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 0.96;
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+}
+
+@keyframes fadeSlideDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Staggered entrance */
+.anim-fade-1 {
+  animation: heroFadeUp 0.72s var(--ease-smooth) 0.05s both;
+}
+
+.anim-fade-2 {
+  animation: heroFadeUp 0.78s var(--ease-smooth) 0.14s both;
+}
+
+.anim-fade-3 {
+  animation: heroFadeUp 0.8s var(--ease-smooth) 0.24s both;
+}
+
+.anim-fade-4 {
+  animation: heroFadeUp 0.82s var(--ease-smooth) 0.34s both;
+}
+
+.anim-features {
+  animation: heroFadeUp 0.84s var(--ease-smooth) 0.44s both;
+}
+
+.hero-visual {
+  animation: bookFadeIn 1.05s var(--ease-smooth) 0.18s both;
+}
+
+.hero-illustration-float {
+  animation: bookFloat 7.5s ease-in-out infinite;
+}
+
+.hero-visual-glow {
+  animation: glowPulse 6.5s ease-in-out infinite;
+}
+
+.bg-wave-top {
+  animation: waveDriftSlow 18s ease-in-out infinite;
+}
+
+.bg-wave-bottom {
+  animation: waveDriftReverse 16s ease-in-out infinite;
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

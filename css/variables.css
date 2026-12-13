@@ -1,0 +1,42 @@
+/* Design tokens matching the StoryGen AI reference palette */
+:root {
+  /* Core neutrals & surfaces */
+  --bg-warm-left: #efedec;
+  --bg-mist-center: #dadde2;
+  --bg-silver-right: #bcc2cc;
+  --bg-slate-edge: #aeb4bf;
+  --surface-glass: rgba(255, 255, 255, 0.34);
+  --surface-pill-active: rgba(235, 237, 241, 0.82);
+
+  /* Ink & borders */
+  --ink-primary: #14171d;
+  --ink-nav: #1e222a;
+  --ink-secondary: #4a4f59;
+  --ink-muted: #585d68;
+  --ink-inverse: #f7f8fa;
+  --border-subtle: rgba(20, 23, 29, 0.14);
+  --border-button: rgba(20, 23, 29, 0.62);
+  --border-divider: rgba(20, 23, 29, 0.22);
+
+  /* Accents (restrained monochrome + soft warm glow behind book) */
+  --btn-dark: #15181f;
+  --btn-dark-hover: #262b35;
+  --glow-warm: rgba(255, 245, 224, 0.55);
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Radii */
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-btn-dark: 0 10px 24px -10px rgba(18, 21, 28, 0.48), 0 2px 6px rgba(18, 21, 28, 0.12);
+  --shadow-btn-dark-hover: 0 14px 28px -10px rgba(18, 21, 28, 0.58), 0 4px 10px rgba(18, 21, 28, 0.16);
+  --shadow-pill-active: 0 6px 18px -10px rgba(20, 24, 32, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+
+  /* Layout */
+  --container-max: 1440px;
+  --container-pad: clamp(20px, 5vw, 74px);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}

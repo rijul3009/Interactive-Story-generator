@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StoryGen AI — Turn Your Ideas Into Captivating Stories</title>
+  <meta
+    name="description"
+    content="Generate unique, creative and engaging interactive stories with StoryGen AI. Choose your genre, make decisions, and discover unique endings."
+  />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Shared Design System & View Styles (root-relative for SPA routes) -->
+  <link rel="stylesheet" href="/css/variables.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/waves.css" />
+  <link rel="stylesheet" href="/css/navbar.css" />
+  <link rel="stylesheet" href="/css/hero.css" />
+  <link rel="stylesheet" href="/css/features.css" />
+  <link rel="stylesheet" href="/css/animations.css" />
+  <link rel="stylesheet" href="/css/responsive.css" />
+  <link rel="stylesheet" href="/css/auth.css" />
+  <link rel="stylesheet" href="/css/app.css" />
+  <link rel="stylesheet" href="/css/spa.css" />
+</head>
+<body>
+  <!-- =====================================================================
+       ROUTE 1: HOMEPAGE (/)
+       ===================================================================== -->
+  <section class="spa-route is-route-active" data-route="/" aria-label="Homepage">
+    <div class="page-shell">
+      <div class="bg-waves" aria-hidden="true">
+        <svg class="bg-wave-top" viewBox="0 0 1440 520" fill="none" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="homeTopWaveGrad" x1="25%" y1="0%" x2="88%" y2="85%">
+              <stop offset="0%" stop-color="#dfe2e7" stop-opacity="0.12" />
+              <stop offset="45%" stop-color="#bfc5cf" stop-opacity="0.48" />
+              <stop offset="100%" stop-color="#9ca3b0" stop-opacity="0.34" />
+            </linearGradient>
+            <linearGradient id="homeTopWaveEdge" x1="30%" y1="60%" x2="72%" y2="0%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+              <stop offset="50%" stop-color="#ffffff" stop-opacity="0.62" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0.15" />
+            </linearGradient>
+          </defs>
+          <path d="M340 248 C500 220, 620 120, 770 46 C860 2, 960 -15, 1080 -20 L1440 -20 L1440 310 C1260 225, 1040 160, 760 230 C560 280, 440 290, 340 248 Z" fill="url(#homeTopWaveGrad)" />
+          <path d="M415 208 C595 148, 725 46, 975 -10" stroke="url(#homeTopWaveEdge)" stroke-width="2" fill="none" />
+        </svg>
+
+        <svg class="bg-wave-right-ribbon" viewBox="0 0 420 420" fill="none" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="homeRightRibbonGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#d8dce3" stop-opacity="0" />
+              <stop offset="65%" stop-color="#e9ecf0" stop-opacity="0.32" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0.1" />
+            </linearGradient>
+          </defs>
+          <path d="M40 340 C150 280, 265 180, 420 110" stroke="url(#homeRightRibbonGrad)" stroke-width="4" stroke-linecap="round" />
+        </svg>
+
+        <div class="hero-floor-mist"></div>
+
+        <svg class="bg-wave-bottom" viewBox="0 0 1440 260" fill="none" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="homeBottomBack" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#aeb4be" stop-opacity="0.62" />
+              <stop offset="55%" stop-color="#9096a1" stop-opacity="0.48" />
+              <stop offset="100%" stop-color="#d5d9e0" stop-opacity="0.18" />
+            </linearGradient>
+            <linearGradient id="homeBottomMid" x1="0%" y1="20%" x2="100%" y2="80%">
+              <stop offset="0%" stop-color="#7c818b" stop-opacity="0.88" />
+              <stop offset="28%" stop-color="#c3c7cf" stop-opacity="0.62" />
+              <stop offset="62%" stop-color="#e7e9ee" stop-opacity="0.54" />
+              <stop offset="100%" stop-color="#8b919d" stop-opacity="0.72" />
+            </linearGradient>
+            <linearGradient id="homeBottomFront" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#6e737c" stop-opacity="0.68" />
+              <stop offset="24%" stop-color="#b8bdc6" stop-opacity="0.44" />
+              <stop offset="48%" stop-color="#f7f8fa" stop-opacity="0.88" />
+              <stop offset="76%" stop-color="#c9ced6" stop-opacity="0.55" />
+              <stop offset="100%" stop-color="#787e8a" stop-opacity="0.82" />
+            </linearGradient>
+            <linearGradient id="homeBottomStroke" x1="0%" y1="50%" x2="100%" y2="50%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22" />
+              <stop offset="45%" stop-color="#ffffff" stop-opacity="0.78" />
+              <stop offset="100%" stop-color="#dfe3ea" stop-opacity="0.25" />
+            </linearGradient>
+          </defs>
+          <path d="M0 78 C95 36, 175 130, 325 182 C495 240, 790 232, 1080 176 C1245 144, 1365 110, 1440 82 L1440 260 L0 260 Z" fill="url(#homeBottomBack)" />
+          <path d="M0 152 C145 112, 265 198, 465 224 C670 250, 915 170, 1145 118 C1270 90, 1365 102, 1440 124 L1440 260 L0 260 Z" fill="url(#homeBottomMid)" />
+          <path d="M0 242 C180 205, 345 188, 520 218 C710 252, 920 232, 1145 162 C1280 120, 1370 154, 1440 186 L1440 260 L0 260 Z" fill="url(#homeBottomFront)" />
+          <path d="M0 242 C180 205, 345 188, 520 218 C710 252, 920 232, 1145 162 C1280 120, 1370 154, 1440 186" stroke="url(#homeBottomStroke)" stroke-width="2" fill="none" />
+        </svg>
+      </div>
+
+      <header class="site-header" role="banner">
+        <div class="container">
+          <nav class="navbar" aria-label="Primary Navigation">
+            <a href="/" class="brand" data-spa-link aria-label="StoryGen AI Home">
+              <svg class="brand-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M7.5 29.5C8.5 24 12.2 15.6 19.6 9.8C22.4 7.6 25.4 6.2 28.4 5.5C27.9 8.7 26.8 12 24.4 15.3C22.2 18.4 19.1 20.9 15.2 22.8L12.8 20.9L11.6 24.2C10.1 26.1 8.7 27.9 7.5 29.5Z" fill="currentColor" />
+                <path d="M7 30C12.5 24.4 18.6 17.5 26.8 7.5" stroke="#f2f1f0" stroke-width="1.25" stroke-linecap="round" />
+                <path d="M16.5 14.5L21 15.4M19.4 11.4L23.5 12.3M13.5 18.2L17.9 19.2" stroke="#f2f1f0" stroke-width="1.15" stroke-linecap="round" />
+                <path d="M7 30L10.2 26.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+              </svg>
+              <span class="brand-text">StoryGen AI</span>
+            </a>
+
+            <ul class="nav-links" role="list">
+              <li><a href="/" class="nav-link is-active" data-spa-link aria-current="page">Home</a></li>
+              <li><a href="#features" class="nav-link">Features</a></li>
+              <li><a href="/app" class="nav-link" data-spa-link>Explore</a></li>
+              <li><a href="#features" class="nav-link">About</a></li>
+            </ul>
+
+            <div class="nav-actions">
+              <button type="button" class="btn-login" aria-label="Login">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M5 20a7 7 0 0 1 14 0" />
+                </svg>
+                <span>Login</span>
+              </button>
+
+              <button type="button" class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav" id="menuToggle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="4" y1="7" x2="20" y2="7" />
+                  <line x1="4" y1="12" x2="20" y2="12" />
+                  <line x1="4" y1="17" x2="20" y2="17" />
+                </svg>
+              </button>
+            </div>
+          </nav>
+
+          <div class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+            <a href="/" class="nav-link is-active" data-spa-link aria-current="page">Home</a>
+            <a href="#features" class="nav-link">Features</a>
+            <a href="/app" class="nav-link" data-spa-link>Explore</a>
+            <a href="#features" class="nav-link">About</a>
+            <button type="button" class="btn-login" aria-label="Login">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M5 20a7 7 0 0 1 14 0" />
+              </svg>
+              <span>Login</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main id="home" class="hero">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-content">
+              <div class="hero-badge anim-fade-1">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3l1.9 5.3a1 1 0 0 0 .6.6L20 11l-5.5 2.1a1 1 0 0 0-.6.6L12 19l-1.9-5.3a1 1 0 0 0-.6-.6L4 11l5.5-2.1a1 1 0 0 0 .6-.6L12 3z" />
+                  <path d="M19 4v3M20.5 5.5h-3" />
+                </svg>
+                <span>AI-Powered Story Creation</span>
+              </div>
+
+              <h1 class="hero-title anim-fade-2">
+                <span class="hero-title-line">Turn Your Ideas Into</span>
+                <span class="hero-title-line">Captivating Stories</span>
+              </h1>
+
+              <p class="hero-description anim-fade-3">
+                Generate unique, creative and engaging stories in seconds with the
+                power of AI. Choose your genre, set the mood, and let your
+                imagination come to life.
+              </p>
+
+              <div class="hero-actions anim-fade-4">
+                <button type="button" class="btn btn-primary" id="heroGetStartedBtn" aria-label="Get Started">
+                  <span>Get Started</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="13 6 19 12 13 18" />
+                  </svg>
+                </button>
+
+                <button type="button" class="btn btn-secondary" id="heroHowBtn" aria-label="See How It Works">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="7 5 19 12 7 19 7 5" />
+                  </svg>
+                  <span>See How It Works</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="hero-visual" id="heroVisual">
+              <div class="hero-visual-glow" aria-hidden="true"></div>
+              <div class="hero-illustration-wrap">
+                <img
+                  src="/assets/fantasy-book.jpg"
+                  alt="An open magical fantasy storybook with a castle, glowing full moon, flying dragon, mountains, waterfall, and trees emerging from illuminated golden pages"
+                  class="hero-illustration hero-illustration-float"
+                  width="1408"
+                  height="792"
+                  loading="eager"
+                  decoding="async"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <section id="features" class="features-section anim-features" aria-label="Key Features">
+        <div class="container">
+          <div class="features-row">
+            <article class="feature-item">
+              <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="13 2 4 14 11 14 10 22 20 10 13 10 13 2" />
+              </svg>
+              <div class="feature-text">
+                <h2 class="feature-title">Instant Generation</h2>
+                <p class="feature-desc">Create stories in seconds</p>
+              </div>
+            </article>
+
+            <article class="feature-item">
+              <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="12 3 21 8 12 13 3 8 12 3" />
+                <polyline points="3 12.5 12 17.5 21 12.5" />
+                <polyline points="3 17 12 22 21 17" />
+              </svg>
+              <div class="feature-text">
+                <h2 class="feature-title">Multiple Genres</h2>
+                <p class="feature-desc">From fantasy to thriller</p>
+              </div>
+            </article>
+
+            <article class="feature-item">
+              <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" y1="7" x2="11" y2="7" />
+                <line x1="15" y1="7" x2="20" y2="7" />
+                <circle cx="13" cy="7" r="2" />
+                <line x1="4" y1="12" x2="7" y2="12" />
+                <line x1="11" y1="12" x2="20" y2="12" />
+                <circle cx="9" cy="12" r="2" />
+                <line x1="4" y1="17" x2="14" y2="17" />
+                <line x1="18" y1="17" x2="20" y2="17" />
+                <circle cx="16" cy="17" r="2" />
+              </svg>
+              <div class="feature-text">
+                <h2 class="feature-title">Customizable</h2>
+                <p class="feature-desc">Set tone, length and style</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       ROUTE 2: LOGIN (/login)
+       ===================================================================== -->
+  <section class="spa-route" data-route="/login" aria-label="Login">
+    <div class="page-shell auth-page">
+      <div class="bg-waves" aria-hidden="true">
+        <svg class="bg-wave-top" viewBox="0 0 1440 520" fill="none" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="loginTopWave" x1="25%" y1="0%" x2="88%" y2="85%">
+              <stop offset="0%" stop-color="#dfe2e7" stop-opacity="0.12" />
+              <stop offset="45%" stop-color="#bfc5cf" stop-opacity="0.48" />
+              <stop offset="100%" stop-color="#9ca3b0" stop-opacity="0.34" />
+            </linearGradient>
+          </defs>
+          <path d="M340 248 C500 220, 620 120, 770 46 C860 2, 960 -15, 1080 -20 L1440 -20 L1440 310 C1260 225, 1040 160, 760 230 C560 280, 440 290, 340 248 Z" fill="url(#loginTopWave)" />
+        </svg>
+        <div class="hero-floor-mist"></div>
+        <svg class="bg-wave-bottom" viewBox="0 0 1440 260" fill="none" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="loginBottomWave" x1="0%" y1="20%" x2="100%" y2="80%">
+              <stop offset="0%" stop-color="#7c818b" stop-opacity="0.72" />
+              <stop offset="50%" stop-color="#e7e9ee" stop-opacity="0.54" />
+              <stop offset="100%" stop-color="#8b919d" stop-opacity="0.65" />
+            </linearGradient>
+          </defs>
+          <path d="M0 152 C145 112, 265 198, 465 224 C670 250, 915 170, 1145 118 C1270 90, 1365 102, 1440 124 L1440 260 L0 260 Z" fill="url(#loginBottomWave)" />
+        </svg>
+      </div>
+
+      <main class="auth-main">
+        <section class="auth-card" aria-labelledby="loginTitle">
+          <header class="auth-header">
+            <a href="/" class="auth-brand" data-spa-link aria-label="StoryGen AI Home">
+              <svg class="auth-brand-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M7.5 29.5C8.5 24 12.2 15.6 19.6 9.8C22.4 7.6 25.4 6.2 28.4 5.5C27.9 8.7 26.8 12 24.4 15.3C22.2 18.4 19.1 20.9 15.2 22.8L12.8 20.9L11.6 24.2C10.1 26.1 8.7 27.9 7.5 29.5Z" fill="currentColor" />
+                <path d="M7 30C12.5 24.4 18.6 17.5 26.8 7.5" stroke="#f2f1f0" stroke-width="1.25" stroke-linecap="round" />
+                <path d="M16.5 14.5L21 15.4M19.4 11.4L23.5 12.3M13.5 18.2L17.9 19.2" stroke="#f2f1f0" stroke-width="1.15" stroke-linecap="round" />
+                <path d="M7 30L10.2 26.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+              </svg>
+              <span class="auth-brand-text">StoryGen AI</span>
+            </a>
+            <h1 class="auth-title" id="loginTitle">Welcome Back</h1>
+            <p class="auth-subtitle" id="loginSubtitle">Continue your journey into the world of stories.</p>
+          </header>
+
+          <div class="auth-alert" id="loginAlert" role="alert" aria-live="polite">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <line x1="12" y1="8" x2="12" y2="12" />
+              <circle cx="12" cy="16" r="0.6" fill="currentColor" />
+            </svg>
+            <span class="auth-alert-text"></span>
+          </div>
+
+          <form class="auth-form" id="loginForm" novalidate>
+            <div class="form-group">
+              <label for="loginEmail" class="form-label">Email Address</label>
+              <div class="input-wrapper">
+                <input type="email" id="loginEmail" name="email" class="form-input" placeholder="Enter your email address" autocomplete="email" required />
+              </div>
+              <p class="field-error" id="loginEmailError" role="alert"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="loginPassword" class="form-label">Password</label>
+              <div class="input-wrapper">
+                <input type="password" id="loginPassword" name="password" class="form-input form-input--password" placeholder="Enter your password" autocomplete="current-password" required />
+                <button type="button" class="password-toggle" data-toggle-password="loginPassword" aria-label="Show password" aria-pressed="false"></button>
+              </div>
+              <p class="field-error" id="loginPasswordError" role="alert"></p>
+            </div>
+
+            <button type="submit" class="auth-submit" id="loginSubmitBtn">
+              <span class="auth-spinner" aria-hidden="true"></span>
+              <span class="btn-label">Login</span>
+            </button>
+          </form>
+
+          <div class="auth-secondary-row">
+            <a href="/" class="auth-back-link" data-spa-link>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="19" y1="12" x2="5" y2="12" />
+                <polyline points="11 18 5 12 11 6" />
+              </svg>
+              <span>Back to Home</span>
+            </a>
+          </div>
+
+          <div class="auth-divider" role="presentation"></div>
+
+          <p class="auth-footer-prompt">
+            Haven't registered yet?
+            <a href="/signup" class="auth-footer-link" data-spa-link>Sign Up</a>
+          </p>
+        </section>
+      </main>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       ROUTE 3: SIGN UP (/signup)
+       ===================================================================== -->
+  <section class="spa-route" data-route="/signup" aria-label="Sign Up">
+    <div class="page-shell auth-page">
+      <div class="bg-waves" aria-hidden="true">
+        <svg class="bg-wave-top" viewBox="0 0 1440 520" fill="none" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="signupTopWave" x1="25%" y1="0%" x2="88%" y2="85%">
+              <stop offset="0%" stop-color="#dfe2e7" stop-opacity="0.12" />
+              <stop offset="45%" stop-color="#bfc5cf" stop-opacity="0.48" />
+              <stop offset="100%" stop-color="#9ca3b0" stop-opacity="0.34" />
+            </linearGradient>
+          </defs>
+          <path d="M340 248 C500 220, 620 120, 770 46 C860 2, 960 -15, 1080 -20 L1440 -20 L1440 310 C1260 225, 1040 160, 760 230 C560 280, 440 290, 340 248 Z" fill="url(#signupTopWave)" />
+        </svg>
+        <div class="hero-floor-mist"></div>
+        <svg class="bg-wave-bottom" viewBox="0 0 1440 260" fill="none" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="signupBottomWave" x1="0%" y1="20%" x2="100%" y2="80%">
+              <stop offset="0%" stop-color="#7c818b" stop-opacity="0.72" />
+              <stop offset="50%" stop-color="#e7e9ee" stop-opacity="0.54" />
+              <stop offset="100%" stop-color="#8b919d" stop-opacity="0.65" />
+            </linearGradient>
+          </defs>
+          <path d="M0 152 C145 112, 265 198, 465 224 C670 250, 915 170, 1145 118 C1270 90, 1365 102, 1440 124 L1440 260 L0 260 Z" fill="url(#signupBottomWave)" />
+        </svg>
+      </div>
+
+      <main class="auth-main">
+        <section class="auth-card auth-card--signup" aria-labelledby="signupTitle">
+          <header class="auth-header">
+            <a href="/" class="auth-brand" data-spa-link aria-label="StoryGen AI Home">
+              <svg class="auth-brand-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M7.5 29.5C8.5 24 12.2 15.6 19.6 9.8C22.4 7.6 25.4 6.2 28.4 5.5C27.9 8.7 26.8 12 24.4 15.3C22.2 18.4 19.1 20.9 15.2 22.8L12.8 20.9L11.6 24.2C10.1 26.1 8.7 27.9 7.5 29.5Z" fill="currentColor" />
+                <path d="M7 30C12.5 24.4 18.6 17.5 26.8 7.5" stroke="#f2f1f0" stroke-width="1.25" stroke-linecap="round" />
+                <path d="M16.5 14.5L21 15.4M19.4 11.4L23.5 12.3M13.5 18.2L17.9 19.2" stroke="#f2f1f0" stroke-width="1.15" stroke-linecap="round" />
+                <path d="M7 30L10.2 26.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+              </svg>
+              <span class="auth-brand-text">StoryGen AI</span>
+            </a>
+            <h1 class="auth-title" id="signupTitle">Create Your Account</h1>
+            <p class="auth-subtitle">Join StoryGen AI and bring your imagination to life.</p>
+          </header>
+
+          <div class="auth-alert" id="signupAlert" role="alert" aria-live="polite">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <line x1="12" y1="8" x2="12" y2="12" />
+              <circle cx="12" cy="16" r="0.6" fill="currentColor" />
+            </svg>
+            <span class="auth-alert-text"></span>
+          </div>
+
+          <form class="auth-form" id="signupForm" novalidate>
+            <div class="form-row form-row--three">
+              <div class="form-group">
+                <label for="signupFirstName" class="form-label">First Name</label>
+                <input type="text" id="signupFirstName" name="firstName" class="form-input" placeholder="First name" autocomplete="given-name" required />
+                <p class="field-error" id="signupFirstNameError" role="alert"></p>
+              </div>
+
+              <div class="form-group">
+                <label for="signupMiddleName" class="form-label">
+                  <span>Middle Name</span>
+                  <span class="label-optional">(optional)</span>
+                </label>
+                <input type="text" id="signupMiddleName" name="middleName" class="form-input" placeholder="Middle name" autocomplete="additional-name" />
+                <p class="field-error" id="signupMiddleNameError" role="alert"></p>
+              </div>
+
+              <div class="form-group">
+                <label for="signupLastName" class="form-label">Last Name</label>
+                <input type="text" id="signupLastName" name="lastName" class="form-input" placeholder="Last name" autocomplete="family-name" required />
+                <p class="field-error" id="signupLastNameError" role="alert"></p>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="signupEmail" class="form-label">Email Address</label>
+              <input type="email" id="signupEmail" name="email" class="form-input" placeholder="Enter your email address" autocomplete="email" required />
+              <p class="field-error" id="signupEmailError" role="alert"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="signupPassword" class="form-label">Password</label>
+              <div class="input-wrapper">
+                <input type="password" id="signupPassword" name="password" class="form-input form-input--password" placeholder="Create a strong password" autocomplete="new-password" required />
+                <button type="button" class="password-toggle" data-toggle-password="signupPassword" aria-label="Show password" aria-pressed="false"></button>
+              </div>
+              <p class="password-hint">At least 8 characters, including a letter and a number.</p>
+              <p class="field-error" id="signupPasswordError" role="alert"></p>
+            </div>
+
+            <button type="submit" class="auth-submit" id="signupSubmitBtn">
+              <span class="auth-spinner" aria-hidden="true"></span>
+              <span class="btn-label">Create Account</span>
+            </button>
+          </form>
+
+          <div class="auth-divider" role="presentation"></div>
+
+          <p class="auth-footer-prompt">
+            Already have an account?
+            <a href="/login" class="auth-footer-link" data-spa-link>Login</a>
+          </p>
+
+          <div class="auth-secondary-row">
+            <a href="/" class="auth-back-link" data-spa-link>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="19" y1="12" x2="5" y2="12" />
+                <polyline points="11 18 5 12 11 6" />
+              </svg>
+              <span>Back to Home</span>
+            </a>
+          </div>
+        </section>
+      </main>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       ROUTE 4: INTERACTIVE STORY GENERATOR (/app — Protected)
+       ===================================================================== -->
+  <section class="spa-route" data-route="/app" aria-label="Choose Your Own Story">
+    <div class="page-shell app-shell">
+      <div class="bg-waves" aria-hidden="true">
+        <svg class="bg-wave-top" viewBox="0 0 1440 520" fill="none" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="appTopWave" x1="25%" y1="0%" x2="88%" y2="85%">
+              <stop offset="0%" stop-color="#dfe2e7" stop-opacity="0.12" />
+              <stop offset="45%" stop-color="#bfc5cf" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="#9ca3b0" stop-opacity="0.3" />
+            </linearGradient>
+          </defs>
+          <path d="M340 248 C500 220, 620 120, 770 46 C860 2, 960 -15, 1080 -20 L1440 -20 L1440 310 C1260 225, 1040 160, 760 230 C560 280, 440 290, 340 248 Z" fill="url(#appTopWave)" />
+        </svg>
+        <div class="hero-floor-mist"></div>
+        <svg class="bg-wave-bottom" viewBox="0 0 1440 260" fill="none" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="appBottomWave" x1="0%" y1="20%" x2="100%" y2="80%">
+              <stop offset="0%" stop-color="#7c818b" stop-opacity="0.65" />
+              <stop offset="50%" stop-color="#e7e9ee" stop-opacity="0.48" />
+              <stop offset="100%" stop-color="#8b919d" stop-opacity="0.58" />
+            </linearGradient>
+          </defs>
+          <path d="M0 152 C145 112, 265 198, 465 224 C670 250, 915 170, 1145 118 C1270 90, 1365 102, 1440 124 L1440 260 L0 260 Z" fill="url(#appBottomWave)" />
+        </svg>
+      </div>
+
+      <header class="app-header">
+        <div class="container">
+          <nav class="app-nav" aria-label="Application Navigation">
+            <a href="/" class="brand" data-spa-link aria-label="StoryGen AI Home">
+              <svg class="brand-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M7.5 29.5C8.5 24 12.2 15.6 19.6 9.8C22.4 7.6 25.4 6.2 28.4 5.5C27.9 8.7 26.8 12 24.4 15.3C22.2 18.4 19.1 20.9 15.2 22.8L12.8 20.9L11.6 24.2C10.1 26.1 8.7 27.9 7.5 29.5Z" fill="currentColor" />
+                <path d="M7 30C12.5 24.4 18.6 17.5 26.8 7.5" stroke="#f2f1f0" stroke-width="1.25" stroke-linecap="round" />
+                <path d="M16.5 14.5L21 15.4M19.4 11.4L23.5 12.3M13.5 18.2L17.9 19.2" stroke="#f2f1f0" stroke-width="1.15" stroke-linecap="round" />
+                <path d="M7 30L10.2 26.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+              </svg>
+              <span class="brand-text">StoryGen AI</span>
+            </a>
+
+            <div class="app-nav-links">
+              <button type="button" class="app-nav-btn is-active" data-nav="intro">Home</button>
+              <button type="button" class="app-nav-btn" data-nav="genres">New Story</button>
+              <button type="button" class="app-nav-btn app-nav-btn--resume" id="resumeStoryNavBtn" data-nav="reader">Current Story</button>
+              <button type="button" class="app-nav-btn" data-nav="history">Story History</button>
+            </div>
+
+            <div class="app-user-area">
+              <button type="button" class="ai-status-btn" id="aiSettingsBtn" title="Configure AI Provider">
+                <span class="ai-status-dot" aria-hidden="true"></span>
+                <span id="aiStatusLabel">AI Setup</span>
+              </button>
+              <div class="user-chip" id="userChip">
+                <span class="user-avatar-sm" id="userAvatar">SG</span>
+                <span class="user-name-text" id="userNameText">Reader</span>
+              </div>
+              <button type="button" class="btn-logout-sm" id="appLogoutBtn">Log Out</button>
+            </div>
+          </nav>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <div class="container">
+          <div class="ai-notice-banner" id="aiNoticeBanner" role="status">
+            <div>
+              <strong>Connect Your AI Provider:</strong>
+              Add your Google Gemini or OpenAI API key right here in the browser to start generating live interactive stories immediately.
+            </div>
+            <div class="ai-notice-actions">
+              <button type="button" class="btn btn-primary" id="bannerConfigureAiBtn" style="padding: 9px 18px; font-size: 0.85rem;">Connect AI Key</button>
+            </div>
+          </div>
+
+          <section class="app-view is-active" id="view-intro" aria-label="Choose Your Own Story">
+            <div class="intro-hero">
+              <div class="intro-copy">
+                <span class="view-eyebrow">Choose Your Own Story</span>
+                <h1 class="intro-title">Your Story. Your Choices. Your Adventure.</h1>
+                <p class="intro-description">
+                  Step into a world where every decision matters. Choose your adventure, make your own decisions, and discover where your imagination takes you.
+                </p>
+                <div class="intro-actions">
+                  <button type="button" class="btn btn-primary" id="startAdventureBtn">
+                    <span>Start Your Adventure</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                      <polyline points="13 6 19 12 13 18" />
+                    </svg>
+                  </button>
+                  <button type="button" class="btn btn-secondary" id="openHistoryBtn">
+                    <span>Story History</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="intro-visual-card">
+                <img src="/assets/fantasy-book.jpg" alt="An open magical fantasy storybook glowing with light and adventure" />
+              </div>
+            </div>
+
+            <div class="how-grid" aria-label="How Interactive Stories Work">
+              <article class="how-card">
+                <span class="how-step-num">1</span>
+                <h3>Choose your favourite genre</h3>
+                <p>Pick from ten cinematic worlds, from Pirate Adventure to Thriller.</p>
+              </article>
+              <article class="how-card">
+                <span class="how-step-num">2</span>
+                <h3>Enter a world created by AI</h3>
+                <p>Customize your title, tone, length, difficulty, and main character.</p>
+              </article>
+              <article class="how-card">
+                <span class="how-step-num">3</span>
+                <h3>Make decisions that change your story</h3>
+                <p>Every choice branches the plot with real consequences and continuity.</p>
+              </article>
+              <article class="how-card">
+                <span class="how-step-num">4</span>
+                <h3>Discover unique endings</h3>
+                <p>Reach happy, tragic, secret, unexpected, or neutral conclusions.</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="app-view" id="view-genres" aria-label="Story Genre Selection">
+            <header class="view-header">
+              <span class="view-eyebrow">Step 1 of 2</span>
+              <h2 class="view-title">Select Your Story Genre</h2>
+              <p class="view-subtitle">
+                Choose the world you want to step into. Each genre shapes the mood, characters, stakes, and twists of your adventure.
+              </p>
+            </header>
+
+            <div class="genre-grid" id="genreGrid"></div>
+
+            <div class="sticky-action-bar">
+              <p class="sticky-action-info" id="selectedGenreSummary">Select a genre above to continue.</p>
+              <button type="button" class="btn btn-primary" id="continueToCustomizeBtn" disabled>
+                <span>Continue to Customize</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="13 6 19 12 13 18" />
+                </svg>
+              </button>
+            </div>
+          </section>
+
+          <section class="app-view" id="view-customize" aria-label="Story Customization">
+            <header class="view-header">
+              <span class="view-eyebrow">Step 2 of 2</span>
+              <h2 class="view-title">Customize Your Adventure</h2>
+              <p class="view-subtitle">
+                Set the title, character, length, difficulty, tone, and number of choices before AI crafts Chapter 01.
+              </p>
+            </header>
+
+            <div class="customize-card">
+              <div class="selected-genre-strip">
+                <div class="selected-genre-preview">
+                  <img id="customGenreImg" src="/assets/genres/fantasy.jpg" alt="" />
+                  <div>
+                    <div class="selected-genre-label">Selected Genre</div>
+                    <div class="selected-genre-name" id="customGenreName">Fantasy</div>
+                  </div>
+                </div>
+                <button type="button" class="ctrl-btn" id="changeGenreBtn">Change Genre</button>
+              </div>
+
+              <form class="custom-form" id="customizeForm" novalidate>
+                <div class="form-group">
+                  <label for="characterName" class="form-label">Character Name</label>
+                  <input type="text" id="characterName" class="form-input" placeholder="Enter your main character's name" maxlength="50" required />
+                  <p class="field-error" id="characterNameError" role="alert"></p>
+                </div>
+
+                <div class="form-group">
+                  <label for="storyTitle" class="form-label">Story Title</label>
+                  <div class="title-input-row">
+                    <input type="text" id="storyTitle" class="form-input" placeholder="Enter your own title or ask AI to suggest one" maxlength="100" required />
+                    <button type="button" class="btn-suggest" id="suggestTitleBtn">
+                      <span id="suggestTitleLabel">Suggest with AI</span>
+                    </button>
+                  </div>
+                  <p class="field-error" id="storyTitleError" role="alert"></p>
+                </div>
+
+                <div class="form-group">
+                  <span class="form-label">Story Length</span>
+                  <div class="option-pills" data-group="length">
+                    <button type="button" class="option-pill" data-value="Short">Short</button>
+                    <button type="button" class="option-pill is-active" data-value="Medium">Medium</button>
+                    <button type="button" class="option-pill" data-value="Long">Long</button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <span class="form-label">Story Difficulty</span>
+                  <div class="option-pills" data-group="difficulty">
+                    <button type="button" class="option-pill" data-value="Easy">Easy</button>
+                    <button type="button" class="option-pill is-active" data-value="Normal">Normal</button>
+                    <button type="button" class="option-pill" data-value="Challenging">Challenging</button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <span class="form-label">Story Tone</span>
+                  <div class="option-pills" data-group="tone">
+                    <button type="button" class="option-pill" data-value="Dark">Dark</button>
+                    <button type="button" class="option-pill" data-value="Funny">Funny</button>
+                    <button type="button" class="option-pill is-active" data-value="Suspenseful">Suspenseful</button>
+                    <button type="button" class="option-pill" data-value="Emotional">Emotional</button>
+                    <button type="button" class="option-pill" data-value="Mysterious">Mysterious</button>
+                    <button type="button" class="option-pill" data-value="Epic">Epic</button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <span class="form-label">Number of Choices per Chapter</span>
+                  <div class="option-pills" data-group="choicesCount">
+                    <button type="button" class="option-pill" data-value="2">2 Choices</button>
+                    <button type="button" class="option-pill is-active" data-value="3">3 Choices</button>
+                    <button type="button" class="option-pill" data-value="4">4 Choices</button>
+                  </div>
+                </div>
+
+                <button type="submit" class="auth-submit" id="generateStoryBtn">
+                  <span class="auth-spinner" aria-hidden="true"></span>
+                  <span class="btn-label">Generate My Story</span>
+                </button>
+              </form>
+            </div>
+          </section>
+
+          <section class="app-view" id="view-reader" aria-label="Interactive Story Reader">
+            <div class="reader-shell">
+              <div class="reader-banner">
+                <img id="readerBannerImg" src="/assets/genres/fantasy.jpg" alt="" />
+                <div class="reader-banner-overlay">
+                  <div class="reader-meta-row">
+                    <span class="reader-badge" id="readerGenreBadge">Fantasy</span>
+                    <span class="reader-badge" id="readerChapterBadge">Chapter 01</span>
+                    <span class="reader-badge" id="readerProgressBadge">15% Complete</span>
+                    <span class="reader-badge" id="readerStatusBadge">In Progress</span>
+                  </div>
+                  <h2 class="reader-story-title" id="readerStoryTitle">Story Title</h2>
+                </div>
+              </div>
+
+              <div class="reader-progress-bar" aria-label="Story progress">
+                <div class="reader-progress-fill" id="readerProgressFill" style="width: 15%"></div>
+              </div>
+
+              <article class="reader-card">
+                <div class="chapter-heading-row">
+                  <div>
+                    <div class="chapter-number-label" id="chapterNumberLabel">Chapter 01</div>
+                    <h3 class="chapter-title" id="chapterTitle">Opening</h3>
+                  </div>
+                </div>
+
+                <div class="story-prose" id="storyProse"></div>
+                <div class="past-choice-note" id="pastChoiceNote" style="display: none;"></div>
+
+                <div class="choices-section" id="choicesSection">
+                  <p class="choices-prompt">What will you do next?</p>
+                  <div class="choices-list" id="choicesList"></div>
+                </div>
+
+                <div class="ending-panel" id="endingPanel" style="display: none;">
+                  <span class="ending-badge" id="endingTypeBadge">Ending</span>
+                  <h3>The End of This Journey</h3>
+                  <p>Your story has been saved to your Story History. You can revisit every chapter, restart from Chapter 01 to explore a new path, or start a brand new adventure.</p>
+                  <div class="ending-actions">
+                    <button type="button" class="btn btn-primary" id="endingNewStoryBtn">New Adventure</button>
+                    <button type="button" class="btn btn-secondary" id="endingRestartBtn">Restart Story</button>
+                    <button type="button" class="btn btn-secondary" id="endingHistoryBtn">Story History</button>
+                  </div>
+                </div>
+              </article>
+
+              <div class="reader-controls">
+                <div class="controls-group">
+                  <button type="button" class="ctrl-btn" id="prevChapterBtn">Previous Chapter</button>
+                  <button type="button" class="ctrl-btn" id="nextChapterBtn">Continue Story</button>
+                </div>
+                <div class="controls-group">
+                  <button type="button" class="ctrl-btn" id="saveStoryBtn">Save Story</button>
+                  <button type="button" class="ctrl-btn" id="restartStoryBtn">Restart Story</button>
+                  <button type="button" class="ctrl-btn ctrl-btn--danger" id="endStoryBtn">End Story</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="app-view" id="view-history" aria-label="Story History">
+            <header class="view-header">
+              <span class="view-eyebrow">Your Library</span>
+              <h2 class="view-title">Story History</h2>
+              <p class="view-subtitle">
+                Revisit your saved adventures, continue reading where you left off, or relive completed endings.
+              </p>
+            </header>
+
+            <div id="historyContainer"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- Shared Overlays / Modals / Toast -->
+  <div class="loading-overlay" id="loadingOverlay" role="status" aria-live="polite">
+    <div class="loading-ring" aria-hidden="true"></div>
+    <p class="loading-title" id="loadingTitle">Creating your adventure...</p>
+    <p class="loading-subtitle" id="loadingSubtitle">Weaving your world, characters, and choices together.</p>
+  </div>
+
+  <div class="modal-backdrop" id="endStoryModal" role="dialog" aria-modal="true" aria-labelledby="endModalTitle">
+    <div class="modal-card">
+      <h3 id="endModalTitle">Are you sure you want to end your adventure?</h3>
+      <p>AI will craft a fitting final chapter based on all your decisions, clues, and relationships so far.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="cancelEndBtn">Continue Story</button>
+        <button type="button" class="btn btn-primary" id="confirmEndBtn">End Story</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="aiConfigModal" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle">
+    <div class="modal-card">
+      <h3 id="aiModalTitle">Connect AI Provider</h3>
+      <p>Your API key is saved securely on the backend (never exposed to browser JavaScript) and activates immediately.</p>
+      <form class="ai-modal-form" id="aiConfigForm" novalidate>
+        <div class="form-group">
+          <span class="form-label">Provider</span>
+          <div class="ai-provider-row">
+            <button type="button" class="option-pill is-active" data-ai-provider="gemini">Google Gemini</button>
+            <button type="button" class="option-pill" data-ai-provider="openai">OpenAI</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="aiApiKeyInput" class="form-label">
+            <span>API Key</span>
+            <span class="label-optional" id="aiKeyHintLabel"></span>
+          </label>
+          <input type="password" id="aiApiKeyInput" class="form-input" placeholder="Paste your API key" autocomplete="off" required />
+          <p class="field-error" id="aiApiKeyError" role="alert"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="aiModelInput" class="form-label">
+            <span>Model</span>
+            <span class="label-optional">(optional)</span>
+          </label>
+          <input type="text" id="aiModelInput" class="form-input" placeholder="gemini-2.5-flash" autocomplete="off" />
+        </div>
+
+        <div class="modal-actions" style="margin-top: 6px;">
+          <button type="button" class="btn btn-secondary" id="cancelAiConfigBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveAiConfigBtn">Save &amp; Activate</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Unified SPA Entry Scripts -->
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

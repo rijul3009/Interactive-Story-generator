@@ -1,0 +1,25 @@
+/* StoryGen AI — Single Page Application Route Visibility */
+
+.spa-route {
+  display: none;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.spa-route.is-route-active {
+  display: block;
+}
+
+/* Smooth subtle transition when switching internal routes */
+.spa-route.is-route-active > .page-shell {
+  animation: spaRouteFade 0.28s var(--ease-smooth) both;
+}
+
+@keyframes spaRouteFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

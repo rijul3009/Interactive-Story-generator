@@ -1,0 +1,201 @@
+/* Hero Section */
+.hero {
+  position: relative;
+  z-index: 10;
+  flex: 1 0 auto;
+  display: flex;
+  align-items: center;
+  padding-top: clamp(20px, 4vh, 52px);
+  padding-bottom: clamp(18px, 3vh, 36px);
+}
+
+.hero-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.98fr) minmax(0, 1.12fr);
+  align-items: center;
+  gap: clamp(24px, 3vw, 48px);
+}
+
+/* Left text column */
+.hero-content {
+  position: relative;
+  z-index: 12;
+  max-width: 575px;
+  padding-bottom: clamp(10px, 2.2vh, 28px);
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 17px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 0.83rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  color: #242830;
+  margin-bottom: clamp(18px, 2.8vh, 28px);
+}
+
+.hero-badge svg {
+  width: 15px;
+  height: 15px;
+  color: #16191f;
+  flex-shrink: 0;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.45rem, 4.45vw, 4.25rem);
+  font-weight: 500;
+  line-height: 1.09;
+  letter-spacing: -0.03em;
+  color: var(--ink-primary);
+  margin-bottom: clamp(16px, 2.6vh, 24px);
+}
+
+.hero-title-line {
+  display: block;
+}
+
+.hero-description {
+  font-size: clamp(0.95rem, 1.18vw, 1.07rem);
+  line-height: 1.62;
+  font-weight: 400;
+  color: var(--ink-secondary);
+  max-width: 472px;
+  margin-bottom: clamp(26px, 3.8vh, 38px);
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition:
+    background-color 0.28s var(--ease-smooth),
+    color 0.25s var(--ease-smooth),
+    border-color 0.25s var(--ease-smooth),
+    transform 0.28s var(--ease-smooth),
+    box-shadow 0.28s var(--ease-smooth);
+}
+
+.btn-primary {
+  padding: 15px 30px;
+  background-color: var(--btn-dark);
+  color: var(--ink-inverse);
+  box-shadow: var(--shadow-btn-dark);
+}
+
+.btn-primary:hover {
+  background-color: var(--btn-dark-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-btn-dark-hover);
+}
+
+.btn-primary svg {
+  width: 17px;
+  height: 17px;
+  transition: transform 0.28s var(--ease-smooth);
+}
+
+.btn-primary:hover svg {
+  transform: translateX(4px);
+}
+
+.btn-secondary {
+  padding: 14px 28px;
+  background-color: rgba(255, 255, 255, 0.14);
+  color: var(--ink-primary);
+  border: 1px solid var(--border-button);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.48);
+  border-color: var(--ink-primary);
+  transform: translateY(-2px);
+}
+
+.btn-secondary svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.28s var(--ease-smooth);
+}
+
+.btn-secondary:hover svg {
+  transform: scale(1.1);
+}
+
+/* Right fantasy storybook illustration stage */
+.hero-visual {
+  position: relative;
+  z-index: 8;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  width: 100%;
+  /* Extend generously so the open book fills the exact cinematic proportion */
+  margin-right: clamp(-90px, -6vw, -24px);
+  margin-left: clamp(-140px, -9vw, -36px);
+  margin-bottom: -14px;
+}
+
+.hero-visual-glow {
+  position: absolute;
+  left: 52%;
+  top: 56%;
+  width: 66%;
+  height: 56%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 240, 200, 0.5) 0%, rgba(255, 232, 180, 0.18) 42%, rgba(255, 255, 255, 0) 72%);
+  filter: blur(30px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-illustration-wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 960px;
+  transform-origin: center bottom;
+  will-change: transform;
+}
+
+.hero-illustration {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+  /* Soft multi-edge feathering so studio edges melt seamlessly into the gradient */
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.45) 8%, black 18%, black 90%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 7%, black 18%, black 88%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.45) 8%, black 18%, black 90%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 7%, black 18%, black 88%, transparent 100%);
+  mask-composite: intersect;
+}
